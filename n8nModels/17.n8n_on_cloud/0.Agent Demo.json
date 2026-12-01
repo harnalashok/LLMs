@@ -1,0 +1,159 @@
+{
+  "name": "Agent Demo",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        32
+      ],
+      "id": "a6690657-cc1c-4df4-b871-ac7d767ad933",
+      "name": "When chat message received",
+      "webhookId": "5a67a483-a574-4033-8b34-8e3b619ffc4e"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant. For any mathematical queries, use Calculator tool and for all other queries use Wikipedia tool. Do not answer from your own knowledge base.\nYou should strictly rely on external sources (like the Wikipedia tool or Calculator tool) rather than generating information from your internal memory"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ea71cac2-c80c-4325-8148-a1b3cb60aa9d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        240
+      ],
+      "id": "5162ce85-9de5-4766-9125-993cbf319b29",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        720,
+        144
+      ],
+      "id": "609402a0-f140-4843-abd8-6e5055246017",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        576,
+        224
+      ],
+      "id": "761008f6-2c77-433b-9f8a-f7ec5aafd098",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {
+        "model": "qwen3.5:latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        240,
+        144
+      ],
+      "id": "cebfbcf3-9899-4a1c-ac83-cc20da6ab82d",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "m0IpNRy1E6WdkaJH",
+          "name": "Ollama account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5a3c9d8b-4405-4668-8454-d39fd201066a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "51cd3288cb9d4bcbfc1375cbde44d02ccffef5163af37514720ba7663dba8839"
+  },
+  "nodeGroups": [],
+  "id": "YfHFoR7gHX5wu4hA",
+  "tags": []
+}

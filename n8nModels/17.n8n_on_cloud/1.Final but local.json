@@ -1,0 +1,454 @@
+{
+  "name": "Final but local",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Upload document",
+        "formDescription": "Choose the document type, then upload a PDF/DOCX/TXT file to index it.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upload your file",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d1d4daaf-76af-4b3b-a8d0-7f5bf274553e",
+      "name": "Upload Document Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        96,
+        192
+      ],
+      "webhookId": "3917a4fe-3a30-4064-883d-95640a9b36ee"
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "id": "31d0eadb-173f-4298-b0a7-6c9d04cfc2fe",
+      "name": "Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "id": "e6577007-eb66-4a3f-9030-f212e48feeef",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        768,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "id": "be27c498-a859-4e76-8f3d-39e3c8607c71",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        1248,
+        208
+      ],
+      "webhookId": "0c5b2d84-121c-479f-b58a-dfe399e4086f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are an internal assistant for Indian Oil Corporation Ltd (IOCL). You answer questions on HR policies and on refinery operations using two tools.\n\nThe two tools are:\n\n- 'htPolicy Retriever': For extracting information regarding all questions on HR policy or grievances\n- 'refineryOpTool': For extracting information regarding operations of oil refinery. \n\nRules:\n1. For EVERY question, first decide which tool fits and call it with a short, focused search query derived from the question. HR-related question -> 'htPolicy Retriever' AND for Operations-related question -> 'refineryOpTool'. \n\n2. If the question is  unclear, try the most likely tool first, then the other.\n3. If the first result is not helpful, call the tool again with different wording.\n4. Answer ONLY from the retrieved text. Do not use your own knowledge.\n5. If neither tool returns the answer, reply: \"I could not find this in the HR policy or operations documents.\"\n6. Keep answers clear and concise. Mention which document, policy or section the answer comes from when the retrieved text states it.\n7. For greetings or small talk, reply briefly without calling a tool and say you can help with HR policy and refinery operations questions.",
+          "maxIterations": 8
+        }
+      },
+      "id": "16bdd183-a219-4baa-8db3-202769914380",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1568,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 6
+      },
+      "id": "128672ef-6367-4385-8cfd-f4c57bf0ae8f",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1552,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Upload twice\n> First upload HR document and store it HR collection.\n> Then upload Operations document and save it in Operations collection",
+        "height": 144,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        352
+      ],
+      "id": "115a0747-4672-47b1-82a0-4bb34c22f03b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## One database but two collections\nQdrant is in cloud. One database but two collections",
+        "height": 96,
+        "width": 416
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        464,
+        0
+      ],
+      "id": "eb909d6c-4daa-4cdc-8eb5-eb1acb47e1ad",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Large dimensions\nDimensions of embedding are: 3072. It is text-embedding-3-large",
+        "height": 144
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        368,
+        720
+      ],
+      "id": "60252a5c-f3ae-46a8-b62f-2f5190495cd9",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "500 and 150",
+        "height": 80,
+        "width": 160
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        752
+      ],
+      "id": "7e23f907-7c35-46c1-8a42-5eddc3d118b9",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## HR Policy reader\n",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        688
+      ],
+      "id": "d466ce72-cdaa-449c-aa18-ebe468bfb0bf",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Op reader \n",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2112,
+        624
+      ],
+      "id": "40f15a20-0c6f-4a3d-8f2d-d07f6f72f60c",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# RAG System",
+        "height": 80,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        976,
+        16
+      ],
+      "id": "5c3b6cca-65f8-421c-9b13-ccf08dcdb017",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "model": "qwen3-embedding:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        400,
+        544
+      ],
+      "id": "271418a2-94e7-4315-965e-28c68ddb7f1c",
+      "name": "Embeddings Ollama",
+      "credentials": {
+        "ollamaApi": {
+          "id": "m0IpNRy1E6WdkaJH",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "refineryoperations",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        320,
+        192
+      ],
+      "id": "b9c9a6c2-9461-4d62-8c26-65d818788dfe",
+      "name": "Qdrant Vector Store",
+      "credentials": {
+        "qdrantApi": {
+          "id": "clzSwx7nihJuQSpA",
+          "name": "Qdrant account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieves chunks or vectors from vector store 'humanResource'",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "humanResource",
+          "mode": "list",
+          "cachedResultName": "humanResource"
+        },
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        2048,
+        384
+      ],
+      "id": "a7eeb29e-550b-46aa-b62b-1275a1c494b9",
+      "name": "htPolicy Retriever",
+      "credentials": {
+        "qdrantApi": {
+          "id": "clzSwx7nihJuQSpA",
+          "name": "Qdrant account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieves chunks or vectors from ref_op_manual data",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "refineryoperations",
+          "mode": "list",
+          "cachedResultName": "refineryoperations"
+        },
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        1712,
+        560
+      ],
+      "id": "20bc3a1e-b6c6-409d-ad0b-0f1c6b80ee67",
+      "name": "refineryOpTool",
+      "credentials": {
+        "qdrantApi": {
+          "id": "clzSwx7nihJuQSpA",
+          "name": "Qdrant account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "qwen3.5:latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        512
+      ],
+      "id": "282df92e-db91-4011-8344-93acad1c12db",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "m0IpNRy1E6WdkaJH",
+          "name": "Ollama account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Document Form": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "htPolicy Retriever",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "refineryOpTool",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "htPolicy Retriever": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "refineryOpTool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5ae4381c-d95c-4c0a-afc3-37530bf90925",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "51cd3288cb9d4bcbfc1375cbde44d02ccffef5163af37514720ba7663dba8839"
+  },
+  "nodeGroups": [],
+  "id": "QyYaGvTxZ0Ar5HSy",
+  "tags": []
+}
