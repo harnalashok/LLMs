@@ -1595,7 +1595,14 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 	##############
 	rm -rf /home/$USER/langchain
 	rm activate_langchain_venv.sh
-	python3 -m venv /home/$USER/langchain
+	if ! command -v python3.12 >/dev/null 2>&1; then
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y software-properties-common
+	    echo $password | sudo -S add-apt-repository -y ppa:deadsnakes/ppa
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y python3.12 python3.12-venv python3.12-dev
+   fi
+	python3.12 -m venv /home/$USER/langchain
 	source /home/$USER/langchain/bin/activate
 	# 1.6 Essentials software
 	pip install --upgrade pip
@@ -1614,7 +1621,7 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 	# Create script to activate 'langchain' env
 	echo "echo 'To activate langchain+llamaIndex virtual envs, activate as:' "  > /home/$USER/activate_langchain_venv.sh
 	echo "echo '         source /home/$USER/langchain/bin/activate' "          >>  /home/$USER/activate_langchain_venv.sh
-	echo "echo 'Or, as:  . activate_langchain_env.sh' "                        >>  /home/$USER/activate_langchain_venv.sh
+	echo "echo 'Or, as:  . activate_langchain_venv.sh' "                        >>  /home/$USER/activate_langchain_venv.sh
 	echo "echo '(Note the change in prompt after activating)' "                >>  /home/$USER/activate_langchain_venv.sh
 	echo "echo '(To deactivate, just enter the command: deactivate)' "         >>  /home/$USER/activate_langchain_venv.sh
 	echo "source /home/$USER/langchain/bin/activate"                           >>  /home/$USER/activate_langchain_venv.sh
