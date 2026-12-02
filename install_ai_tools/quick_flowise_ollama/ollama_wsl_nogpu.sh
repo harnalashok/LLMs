@@ -1635,6 +1635,13 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
     sleep 3
 	# Activate python environment at 'langchain'
 	#  for installing langchain and llama-index
+	if ! command -v python3.12 >/dev/null 2>&1; then
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y software-properties-common
+	    echo $password | sudo -S add-apt-repository -y ppa:deadsnakes/ppa
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y python3.12 python3.12-venv python3.12-dev
+	fi
 	##############
 	# Create python virtual env
 	##############
