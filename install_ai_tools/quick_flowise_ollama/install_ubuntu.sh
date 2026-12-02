@@ -1599,42 +1599,15 @@ if [ ! -f /home/$USER/ollama_installed.txt ]; then
 	  echo "echo '7. Pulled models are available at /var/lib/docker/volumes/ollama/ '"                          >> /home/$USER/start_ollama.sh
 	  echo "echo '8. Remember ollama is now an alias NOT the actual command '"                                  >> /home/$USER/start_ollama.sh
 	  echo "docker start ollama "                                                                               >> /home/$USER/start_ollama.sh   
-###$$$$$$$$$$$
-# Update ollama
-  # Start ollama docker in future
+	  
+	  # Update ollama
 	  echo '#!/bin/bash'                                                                                        > /home/$USER/update_ollama.sh
 	  echo " "                                                                                                  >> /home/$USER/update_ollama.sh
-	  echo "echo '==========Help: HowTo=============='"                                                         >> /home/$USER/update_ollama.sh
-	  echo "echo '1. Stop ollama docker, as: docker stop ollama'"                                               >> /home/$USER/update_ollama.sh
-	  echo "echo '2. Ollama is at port 11434'"                                                                  >> /home/$USER/update_ollama.sh
-	  echo "echo '3. Pull model from ollama library: ollama pull <modelName'"                                   >> /home/$USER/update_ollama.sh
-	  echo "echo '4. Run ollama model as: ollama run <modelName'"                                               >> /home/$USER/update_ollama.sh
-	  echo "echo '5. Alias for command=> docker exec -it ollama => has a name: ollama'"                         >> /home/$USER/update_ollama.sh
-	  echo " "                                                                                                  >> /home/$USER/update_ollama.sh
-	  echo "echo '========'"                                                                                     >> /home/$USER/update_ollama.sh
-	  echo "echo '6. Access ollama, as:'"                                                                       >> /home/$USER/update_ollama.sh
-	  echo "echo '       http://host.docker.internal:11434'"                                                    >> /home/$USER/update_ollama.sh
-	  echo "echo '   Or as:'"                                                                                   >> /home/$USER/update_ollama.sh
-	  echo "echo '       http://hostip:11434 '"                                                                 >> /home/$USER/update_ollama.sh
-	  echo "echo '    Get your IP as:'"                                                                         >> /home/$USER/update_ollama.sh
-	  echo "echo '         hostname -I'"                                                                        >> /home/$USER/update_ollama.sh
-	  echo "echo '    Your IP is:' "                                   										    >> /home/$USER/update_ollama.sh
-	  echo "hostname -I | awk ' {print \$1 } '"                  												>> /home/$USER/update_ollama.sh
-	  echo "echo '========'"                                                                                    >> /home/$USER/update_ollama.sh
-	  echo " "                                                                                                  >> /home/$USER/update_ollama.sh
-	  echo "echo '7. Pulled models are available at /var/lib/docker/volumes/ollama/ '"                          >> /home/$USER/update_ollama.sh
-	  echo "echo '8. Remember ollama is now an alias NOT the actual command '"                                  >> /home/$USER/update_ollama.sh
-	  echo "docker pull ollama/ollama"                                                                               >> /home/$USER/update_ollama.sh  
-	  echo "docker stop ollama"                                                                               >> /home/$USER/update_ollama.sh 
+	  echo "echo '==========Updating ollama=============='"                                                      >> /home/$USER/update_ollama.sh
+	  echo "docker pull ollama/ollama"                                                                           >> /home/$USER/update_ollama.sh  
+	  echo "docker stop ollama"                                                                             >> /home/$USER/update_ollama.sh 
 	  echo "docker rm ollama"                                                                               >> /home/$USER/update_ollama.sh 
 	  echo "docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama"    >> /home/$USER/update_ollama.sh    
-
-
-
-####$$$$$$$$
-
-
-	  
 	  
 	  # Script to stop ollama
 	  echo '#!/bin/bash'                                                                                        > /home/$USER/stop_ollama.sh
