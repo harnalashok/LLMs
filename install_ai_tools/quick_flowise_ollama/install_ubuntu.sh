@@ -1785,6 +1785,14 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
     sleep 3
 	# Activate python environment at 'langchain'
 	#  for installing langchain and llama-index
+	# Does python3.12 exist? If not install
+    if ! command -v python3.12 >/dev/null 2>&1; then
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y software-properties-common
+	    echo $password | sudo -S add-apt-repository -y ppa:deadsnakes/ppa
+	    echo $password | sudo -S apt update
+	    echo $password | sudo -S apt install -y python3.12 python3.12-venv python3.12-dev
+    fi
 	##############
 	# Create python virtual env
 	##############
@@ -1805,12 +1813,12 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 	# Huggingface and llama.cpp related
 	pip install -U huggingface_hub
 	# To connect to postgresql
-	pip install psycopg2
+	pip install psycopg2-binary  psycopg2
 	
 	# Create script to activate 'langchain' env
 	echo "echo 'To activate langchain+llamaIndex virtual envs, activate as:' "  >  /home/$USER/activate_langchain_venv.sh
 	echo "echo '         source /home/$USER/langchain/bin/activate' "          >>  /home/$USER/activate_langchain_venv.sh
-	echo "echo 'Or, as:  . activate_langchain_env.sh' "                        >>  /home/$USER/activate_langchain_venv.sh
+	echo "echo 'Or, as:  . activate_langchain_venv.sh' "                       >>  /home/$USER/activate_langchain_venv.sh
 	echo "echo '(Note the change in prompt after activating)' "                >>  /home/$USER/activate_langchain_venv.sh
 	echo "echo '(To deactivate, just enter the command: deactivate)' "         >>  /home/$USER/activate_langchain_venv.sh
 	echo "source /home/$USER/langchain/bin/activate"                           >>  /home/$USER/activate_langchain_venv.sh
@@ -1852,7 +1860,7 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 	# 1.2 Vector stores
 	pip install -U faiss-cpu
 	pip install -U qdrant-client llama-index-vector-stores-chroma 
-	pip install =U llama-index-vector-stores-qdrant fastembed
+	pip install -U llama-index-vector-stores-qdrant fastembed
 	pip install -U llama-index-vector-stores-postgres
 	pip install llama-index-graph-stores-neo4j
 	# 1.3 Web access site
@@ -1882,9 +1890,6 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 else
     echo "  "
 fi	
-
-
-
 
 # Install python3.13 for crewai
 # Anaconda installs python3.14 or higher
@@ -2006,7 +2011,7 @@ if [ ! -f /home/$USER/venv_installed.txt ]; then
 	# Ref: https://github.com/pdfminer/pdfminer.six
 	pip install pdfminer.six
 	# To connect to postgresql
-	pip install psycopg2
+	pip install psycopg2-binary  psycopg2
 	echo "####"
 	echo "Install pymupdf4llm to extract text/json"
 	# Ref: https://github.com/pymupdf/pymupdf4llm
