@@ -1599,16 +1599,7 @@ if [ ! -f /home/$USER/ollama_installed.txt ]; then
 	  echo "echo '7. Pulled models are available at /var/lib/docker/volumes/ollama/ '"                          >> /home/$USER/start_ollama.sh
 	  echo "echo '8. Remember ollama is now an alias NOT the actual command '"                                  >> /home/$USER/start_ollama.sh
 	  echo "docker start ollama "                                                                               >> /home/$USER/start_ollama.sh   
-	  
-	  # Update ollama
-	  echo '#!/bin/bash'                                                                                        > /home/$USER/update_ollama.sh
-	  echo " "                                                                                                  >> /home/$USER/update_ollama.sh
-	  echo "echo '==========Updating ollama=============='"                                                      >> /home/$USER/update_ollama.sh
-	  echo "docker pull ollama/ollama"                                                                           >> /home/$USER/update_ollama.sh  
-	  echo "docker stop ollama"                                                                             >> /home/$USER/update_ollama.sh 
-	  echo "docker rm ollama"                                                                               >> /home/$USER/update_ollama.sh 
-	  echo "docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama"    >> /home/$USER/update_ollama.sh    
-	  
+	   
 	  # Script to stop ollama
 	  echo '#!/bin/bash'                                                                                        > /home/$USER/stop_ollama.sh
 	  echo " "                                                                                                  >> /home/$USER/stop_ollama.sh
