@@ -1790,7 +1790,8 @@ if [ ! -f /home/$USER/langchain_installed.txt ]; then
 	##############
 	rm -rf /home/$USER/langchain
 	rm activate_langchain_venv.sh
-	python3 -m venv /home/$USER/langchain
+	#python3 -m venv /home/$USER/langchain
+	python3.12 -m venv /home/$USER/langchain
 	source /home/$USER/langchain/bin/activate
 	# 1.6 Essentials software
 	pip install --upgrade pip
