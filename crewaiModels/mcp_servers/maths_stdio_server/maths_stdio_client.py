@@ -1,6 +1,6 @@
 
 """
-# Last amended: 24th Sep, 2026
+# Last amended: 03rd December, 2026
 # Ref: https://github.com/tonykipkemboi/crewai-mcp-demo/tree/main
 
 MCP Maths client
@@ -38,7 +38,7 @@ server_params=StdioServerParameters(
                                     # Path below mcp_servers where code. is opened
                                     # Else, replace with complete path, as:
                                     # args = ["/home/ashok/crewai_pjt/mcp_servers/maths_stdio_server/maths_stdio_client.py"],
-                                    args=["maths_stdio_server/servers/maths_stdio_server.py"],
+                                    args=["servers/maths_stdio_server.py"],
                                     env={"UV_PYTHON": "3.13", **os.environ},
                                     #working_dir=os.path.dirname(os.path.abspath(__file__))
                                     )
@@ -51,7 +51,11 @@ server_params=StdioServerParameters(
 
 with MCPServerAdapter(server_params) as tools:
     print(f"Available tools from Stdio MCP server: {[tool.name for tool in tools]}")
-
+    # Let us print, what all is passed to the agents
+    print(tools)
+    
+with MCPServerAdapter(server_params) as tools:
+    print(f"Available tools from Stdio MCP server: {[tool.name for tool in tools]}")
     # 5.1
     agent = Agent(
         role="Mathematician",
