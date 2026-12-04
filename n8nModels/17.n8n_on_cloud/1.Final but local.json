@@ -22,7 +22,7 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.6,
       "position": [
-        96,
+        0,
         192
       ],
       "webhookId": "3917a4fe-3a30-4064-883d-95640a9b36ee"
@@ -38,8 +38,8 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        608,
-        400
+        544,
+        368
       ]
     },
     {
@@ -53,8 +53,8 @@
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [
-        768,
-        624
+        688,
+        608
       ]
     },
     {
@@ -107,12 +107,13 @@
       "parameters": {
         "content": "## Upload twice\n> First upload HR document and store it HR collection.\n> Then upload Operations document and save it in Operations collection",
         "height": 144,
-        "width": 336
+        "width": 416,
+        "color": 3
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
+        -144,
         352
       ],
       "id": "115a0747-4672-47b1-82a0-4bb34c22f03b",
@@ -120,36 +121,38 @@
     },
     {
       "parameters": {
-        "content": "## One database but two collections\nQdrant is in cloud. One database but two collections",
-        "height": 96,
-        "width": 416
+        "content": "## *Qdrant vector store*\n## One database but two collections\n## Qdrant is Local. One database but two collections",
+        "height": 128,
+        "width": 608,
+        "color": 3
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        464,
-        0
+        288,
+        64
       ],
       "id": "eb909d6c-4daa-4cdc-8eb5-eb1acb47e1ad",
       "name": "Sticky Note1"
     },
     {
       "parameters": {
-        "content": "## Large dimensions\nDimensions of embedding are: 3072. It is text-embedding-3-large",
-        "height": 144
+        "content": "## Large dimensions\n### qwen3-embedding:latest",
+        "height": 112,
+        "width": 288
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        368,
-        720
+        144,
+        640
       ],
       "id": "60252a5c-f3ae-46a8-b62f-2f5190495cd9",
       "name": "Sticky Note2"
     },
     {
       "parameters": {
-        "content": "500 and 150",
+        "content": "### 500 and 150",
         "height": 80,
         "width": 160
       },
@@ -164,43 +167,46 @@
     },
     {
       "parameters": {
-        "content": "## HR Policy reader\n",
-        "height": 80
+        "content": "## hrPolicyRetriever\n### Retrieves chunks or vectors from vector store'humanResource''\n \n",
+        "height": 112,
+        "width": 528
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1760,
-        688
+        2096,
+        512
       ],
       "id": "d466ce72-cdaa-449c-aa18-ebe468bfb0bf",
       "name": "Sticky Note4"
     },
     {
       "parameters": {
-        "content": "## Op reader \n",
-        "height": 80
+        "content": "## refineryOpTool \n### **Desc: Retrieves chunks or vectors from ref_op_manual data**",
+        "height": 112,
+        "width": 512
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2112,
-        624
+        1616,
+        672
       ],
       "id": "40f15a20-0c6f-4a3d-8f2d-d07f6f72f60c",
       "name": "Sticky Note5"
     },
     {
       "parameters": {
-        "content": "# RAG System",
-        "height": 80,
+        "content": "# RAG System\n## GitHub Repo: LLMs/n8nModels/17.n8n_on_cloud\n## Data files also in this repo",
+        "height": 176,
+        "width": 720,
         "color": 4
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         976,
-        16
+        -352
       ],
       "id": "5c3b6cca-65f8-421c-9b13-ccf08dcdb017",
       "name": "Sticky Note6"
@@ -212,8 +218,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
       "typeVersion": 1,
       "position": [
-        400,
-        544
+        336,
+        512
       ],
       "id": "271418a2-94e7-4315-965e-28c68ddb7f1c",
       "name": "Embeddings Ollama",
@@ -324,6 +330,20 @@
           "name": "Ollama account"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## qwen3.5:latest\n",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        656
+      ],
+      "id": "7e64389c-63b8-444b-8aad-d3f9892941ab",
+      "name": "Sticky Note7"
     }
   ],
   "pinData": {},
@@ -438,12 +458,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "5ae4381c-d95c-4c0a-afc3-37530bf90925",
+  "versionId": "bb3a583e-5083-4261-8fff-bc592d051b3e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "51cd3288cb9d4bcbfc1375cbde44d02ccffef5163af37514720ba7663dba8839"
