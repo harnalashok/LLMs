@@ -109,6 +109,8 @@ if [ ! -f /home/$USER/ubuntu_updated.txt ]; then
 	# Install Markdown reader
 	echo "Installing marktext markdown reader"
 	echo $password | sudo -S snap install marktext
+	echo "Installing Obsidian markdown writer/reader"
+	echo $password | sudo -S snap install obsidian --classic
 	echo "  "
 	echo "  "
 	echo "===="
